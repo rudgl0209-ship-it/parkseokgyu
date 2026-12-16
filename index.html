@@ -65,12 +65,23 @@ h2.sec{font-family:var(--serif);font-weight:900;font-size:clamp(30px,4vw,44px);l
 .btn svg{flex:none}
 
 /* 첫 화면 */
-.hero{background:var(--linen);padding:72px 0 0;overflow:hidden;position:relative}
-.hero .col{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:center}
-.hero .tag{display:inline-flex;align-items:center;gap:10px;font-size:16px;font-weight:600;color:var(--teal)}
-.hero .tag img{width:26px}
-.hero h1{font-family:var(--serif);font-weight:900;color:var(--navy);font-size:clamp(48px,7.4vw,96px);line-height:1.1;letter-spacing:-.04em;margin:20px 0 26px}
-.hero p.sub{font-size:20px;color:#2d3a48;max-width:24em}
+.hero{background:#0c1c2e;color:#fff}
+section.hero{padding:0}
+.stage{position:relative;overflow:hidden;min-height:min(86vh,800px);display:flex;align-items:center}
+.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 40%}
+.stage:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(9,22,38,.82) 0,rgba(9,22,38,.6) 38%,rgba(9,22,38,0) 66%)}
+.stage .col{position:relative;z-index:2;width:100%;padding-top:64px;padding-bottom:96px}
+.hero .tag{display:inline-flex;align-items:center;gap:14px;font-size:17px;font-weight:600}
+.hero .tag img{width:54px;height:54px;border-radius:50%;object-fit:cover;object-position:50% 18%;border:2px solid var(--tape)}
+.hero h1{font-family:var(--serif);font-weight:900;color:#fff;font-size:clamp(46px,7vw,92px);line-height:1.12;letter-spacing:-.04em;margin:22px 0 24px}
+.hero p.sub{font-size:20px;color:rgba(255,255,255,.9);max-width:23em}
+.hero .btn{background:var(--tape);border-color:var(--tape);color:var(--ink)}
+.hero .btn:hover{background:#f2d06f;border-color:#f2d06f}
+.hero .btn.line{background:rgba(9,22,38,.35);border-color:rgba(255,255,255,.7);color:#fff}
+.hero .btn.line:hover{background:rgba(9,22,38,.7)}
+.ctl{position:absolute;z-index:3;right:20px;bottom:18px;display:flex;gap:8px}
+.ctl button{font:600 15px Pretendard,sans-serif;color:#fff;background:rgba(9,22,38,.78);border:1px solid rgba(255,255,255,.4);border-radius:4px;padding:10px 15px;min-height:44px;cursor:pointer}
+.ctl button[aria-pressed=true]{color:var(--tape);border-color:var(--tape)}
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 /* 사진 + 옷 라벨 */
 .fitting{position:relative;justify-self:center;width:min(100%,380px)}
@@ -86,7 +97,7 @@ h2.sec{font-family:var(--serif);font-weight:900;font-size:clamp(30px,4vw,44px);l
 .hangtag dd{font-weight:700;margin-bottom:4px}
 .hangtag .fit{display:block;margin-top:6px;padding-top:6px;border-top:1px solid var(--rule);font-family:var(--serif);font-weight:900;color:var(--teal);font-size:16px}
 /* 줄자 */
-.tape{position:relative;margin-top:64px;height:58px;background:var(--tape);box-shadow:0 -1px 0 rgba(0,0,0,.08) inset;
+.tape{position:relative;overflow:hidden;height:58px;background:var(--tape);box-shadow:0 -1px 0 rgba(0,0,0,.08) inset;
   background-image:
    repeating-linear-gradient(90deg,rgba(23,35,49,.75) 0 1.5px,transparent 1.5px 12px),
    repeating-linear-gradient(90deg,rgba(23,35,49,.9) 0 2px,transparent 2px 60px);
@@ -136,7 +147,9 @@ h2.sec{font-family:var(--serif);font-weight:900;font-size:clamp(30px,4vw,44px);l
 .promise span{display:block;color:var(--muted);font-size:16.5px;margin-top:6px}
 
 /* 소개: 옷 안쪽 라벨 */
-.story .col{display:grid;grid-template-columns:.8fr 1.2fr;gap:72px;align-items:center}
+.story .col{display:grid;grid-template-columns:.8fr 1.2fr;gap:88px;align-items:start}
+.story .fitting{position:sticky;top:104px;justify-self:end}
+.story .label{margin-top:40px}
 .label{background:var(--paper);color:var(--navy);padding:14px;box-shadow:0 18px 40px rgba(20,54,92,.16);border:1px solid var(--rule)}
 .label .in{border:2px dashed var(--teal);padding:28px 26px 24px}
 .label .t{font-size:15px;color:var(--muted);font-weight:600}
@@ -174,9 +187,10 @@ details p{padding:0 0 24px;color:#3a4654;font-size:17px}
 .must{display:inline-block;margin-bottom:22px;color:var(--tape);border:2px dashed rgba(232,193,90,.75);font-weight:800;font-size:17px;padding:8px 16px;border-radius:4px}
 .apply h2.sec{color:#fff}
 .apply .lede{color:rgba(255,255,255,.82)}
-.direct{margin-top:32px;border-top:1px solid rgba(255,255,255,.3);padding-top:20px}
+.js-tel,.num{white-space:nowrap}
+.direct{container-type:inline-size;margin-top:32px;border-top:1px solid rgba(255,255,255,.3);padding-top:20px}
 .direct span{display:block;font-size:15px;opacity:.75}
-.direct a{font-family:var(--serif);font-size:36px;font-weight:900;color:#fff;text-decoration:none;letter-spacing:-.01em}
+.direct a{display:inline-block;font-family:var(--serif);font-size:32px;font-size:clamp(24px,11.5cqi,40px);line-height:1.4;font-weight:900;color:#fff;text-decoration:none;letter-spacing:-.01em}
 form{display:grid;grid-template-columns:1fr 1fr;gap:20px 24px;background:var(--paper);color:var(--ink);padding:34px 36px 30px;box-shadow:0 24px 50px rgba(0,0,0,.28)}
 form .formhead{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--navy);padding-bottom:10px;margin-bottom:4px}
 form .formhead b{font-family:var(--serif);font-weight:900;font-size:22px;color:var(--navy)}
@@ -208,11 +222,16 @@ footer .sealnote{padding-top:18px}
 @media (max-width:900px){
   .top nav{display:none}
   section{padding:68px 0}
-  .hero{padding-top:44px}
-  .hero .col,.office .col,.story .col,.apply .col{grid-template-columns:1fr;gap:44px}
+  .stage{display:block;min-height:0}
+  .stage:before{display:none}
+  .stage video{position:static;display:block;height:auto;aspect-ratio:4/3;object-position:76% 30%}
+  .stage .col{padding-top:30px;padding-bottom:40px}
+  .ctl{top:12px;right:12px;bottom:auto}
+  .ctl button{font-size:14px;padding:8px 12px}
+  .story .fitting{position:relative;top:0}
+  .office .col,.story .col,.apply .col{grid-template-columns:1fr;gap:44px}
   .fitting{width:min(78%,320px);justify-self:end;margin-right:4%}
   .hangtag{left:-52px;bottom:80px;width:140px}
-  .tape{margin-top:48px}
   .fields{grid-template-columns:1fr 1fr}
   .fields div{border-left:0;border-top:2px dashed rgba(232,193,90,.35)}
   .fields div:nth-child(-n+2){border-top:0}
@@ -249,9 +268,11 @@ footer .sealnote{padding-top:18px}
 
 <main id="top">
 <section class="hero">
+  <div class="stage">
+  <video id="v" src="images/hero.mp4" poster="images/hero-poster.jpg" autoplay muted loop playsinline aria-label="재단사가 줄자로 남색 양복의 치수를 재는 영상"></video>
   <div class="col">
     <div>
-      <span class="tag"><img src="images/logo-mark.png" alt="" width="228" height="222">보험명의 정닥터 박석규 지점장</span>
+      <span class="tag"><img src="images/portrait.jpg" alt="" width="486" height="587">보험명의 정닥터 박석규 지점장</span>
       <h1>나쁜 보험은<br>없습니다.</h1>
       <p class="sub">일률적으로 가입하신 종합 보험은 내 몸에 잘 맞지 않는 기성복과 같습니다. 직업, 병력, 나이에 맞춰 필요한 보험을 준비하세요.</p>
       <div class="acts">
@@ -259,13 +280,8 @@ footer .sealnote{padding-top:18px}
         <a class="btn line js-tel" href="tel:01037459453"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>010-3745-9453</a>
       </div>
     </div>
-    <figure class="fitting">
-      <div class="photo">
-        <img src="images/portrait.jpg" alt="박석규 지점장 프로필 사진" width="486" height="587">
-        <figcaption><b>박석규</b><span>보험명의 정닥터 지점장</span></figcaption>
-      </div>
-      <div class="hangtag" aria-hidden="true"><dl class="in"><dt>직업</dt><dd>재어 보고</dd><dt>병력</dt><dd>살펴보고</dd><dt>나이</dt><dd>맞춰 보고</dd><span class="fit">맞춤 설계</span></dl></div>
-    </figure>
+  </div>
+  <div class="ctl"><button type="button" id="vb">영상 멈추기</button><button type="button" id="snd" aria-pressed="false">음악 켜기</button></div>
   </div>
   <div class="tape" aria-hidden="true"><ol><li>0</li><li>10</li><li>20</li><li>30</li><li>40</li><li>50</li><li>60</li><li>70</li><li>80</li><li>90</li><li>100</li><li>110</li><li>120</li><li>130</li><li>140</li><li>150</li><li>160</li><li>170</li><li>180</li><li>190</li><li>200</li><li>210</li><li>220</li><li>230</li><li>240</li><li>250</li><li>260</li><li>270</li><li>280</li><li>290</li><li>300</li><li>310</li><li>320</li><li>330</li><li>340</li></ol></div>
   <dl class="fields" aria-label="자격">
@@ -311,6 +327,18 @@ footer .sealnote{padding-top:18px}
 </div></section>
 
 <section id="story" class="story"><div class="col">
+    <figure class="fitting">
+      <div class="photo">
+        <img src="images/portrait.jpg" alt="박석규 지점장 프로필 사진" width="486" height="587">
+        <figcaption><b>박석규</b><span>보험명의 정닥터 지점장</span></figcaption>
+      </div>
+      <div class="hangtag" aria-hidden="true"><dl class="in"><dt>직업</dt><dd>재어 보고</dd><dt>병력</dt><dd>살펴보고</dd><dt>나이</dt><dd>맞춰 보고</dd><span class="fit">맞춤 설계</span></dl></div>
+    </figure>
+  <div class="say">
+    <h2 class="sec">나쁜 보험은 없습니다</h2>
+    <p>일률적으로 가입하신 종합 보험은 내 몸에 잘 맞지 않는 기성복과 같습니다. 가입자의 직업, 병력, 나이에 따라 필요한 보험은 모두 다릅니다.</p>
+    <p>맞춤 옷을 준비하듯 보험도 개인 상황에 따라 맞추셔야 최고의 가성비 보험을 준비할 수 있습니다. 혼합 설계 전문가와 함께 하신다면 최고의 보장 자산을 준비할 수 있습니다.</p>
+    <div class="quote"><q>내 몸에 맞는 맞춤 보험</q><span>기성복이 아닌 맞춤 옷처럼, 한 분 한 분 상황에 맞춰 설계합니다.</span></div>
   <div class="label">
     <div class="in">
       <p class="t">보험명의 정닥터 박석규 지점장</p>
@@ -319,11 +347,6 @@ footer .sealnote{padding-top:18px}
       <p class="ally">보상전문 손해사정사 · 변호사 업무제휴</p>
     </div>
   </div>
-  <div class="say">
-    <h2 class="sec">나쁜 보험은 없습니다</h2>
-    <p>일률적으로 가입하신 종합 보험은 내 몸에 잘 맞지 않는 기성복과 같습니다. 가입자의 직업, 병력, 나이에 따라 필요한 보험은 모두 다릅니다.</p>
-    <p>맞춤 옷을 준비하듯 보험도 개인 상황에 따라 맞추셔야 최고의 가성비 보험을 준비할 수 있습니다. 혼합 설계 전문가와 함께 하신다면 최고의 보장 자산을 준비할 수 있습니다.</p>
-    <div class="quote"><q>내 몸에 맞는 맞춤 보험</q><span>기성복이 아닌 맞춤 옷처럼, 한 분 한 분 상황에 맞춰 설계합니다.</span></div>
   </div>
 </div></section>
 
@@ -377,7 +400,7 @@ footer .sealnote{padding-top:18px}
   <div class="who">
     <b><img src="images/logo-mark.png" alt="" width="228" height="222">보험명의 정닥터</b>
     <p class="hold">소속 보험대리점명과 대리점 등록번호: 본사 확인 후 기재</p>
-    <p>박석규 지점장 · 휴대폰 010-3745-9453 · 팩스 0504-477-9453 · enjoy3623@naver.com · <span class="hold">협회등록번호: 본사 확인 후 기재</span></p>
+    <p>박석규 지점장 · <span class="num">휴대폰 010-3745-9453</span> · <span class="num">팩스 0504-477-9453</span> · enjoy3623@naver.com · <span class="hold">협회등록번호: 본사 확인 후 기재</span></p>
     <p>본사 | 서울시 구로구 디지털로 34길 55, 801호 (코오롱사이언스밸리 2차)</p>
     <p>지점 | 경기도 부천시 경인로 512, 102호</p>
   </div>
@@ -437,6 +460,20 @@ const CONFIG = {
       .finally(()=>{ btn.disabled=false; btn.textContent='상담 신청 보내기'; });
   });
 })();
+</script>
+<audio id="bgm" src="images/bgm.mp3" preload="none"></audio>
+<script>
+/* 영상은 소리 없이 저절로 나오고, 음악은 화면을 처음 누를 때 시작해 약 29초 뒤 스스로 끝난다. 한 번 끄면 다음에도 꺼져 있다 */
+(()=>{const v=document.getElementById('v'),vb=document.getElementById('vb'),a=document.getElementById('bgm'),b=document.getElementById('snd');
+v.onplay=v.onpause=()=>{vb.textContent=v.paused?'영상 재생':'영상 멈추기'};vb.onclick=()=>v.paused?v.play():v.pause();
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){v.autoplay=false;v.pause()}
+let done=false;try{done=localStorage.jdBgm=='off'}catch(e){}
+const keep=x=>{try{localStorage.jdBgm=x}catch(e){}};
+a.onplay=a.onpause=a.onended=()=>{b.textContent=a.paused?'음악 켜기':'음악 끄기';b.setAttribute('aria-pressed',!a.paused)};
+const on=()=>{done=true;a.volume=.6;a.play().catch(()=>{})};
+b.onclick=e=>{e.stopPropagation();if(a.paused){keep('on');on()}else{keep('off');a.pause()}};
+document.addEventListener('click',e=>{if(done||e.target.closest('a[href^="tel:"],form'))return;on()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)a.pause()})})()
 </script>
 </body>
 </html>
